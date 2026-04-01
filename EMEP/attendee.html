@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendee Dashboard - Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Event Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="main_webpage.html">Logout</a> <!-- Replace 'index.html' with your main webpage URL -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="text-center mb-4 header">📅 Upcoming Events</h2>
+
+        <!-- Seminars Section -->
+        <div class="card event-card mb-4">
+            <div class="card-header bg-gradient-primary text-white">
+                <h4>📖 Seminars</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group" id="seminars-list">
+                    <!-- Default events -->
+                    <li class="list-group-item">
+                        <h5>AI & Future Technologies</h5>
+                        <p><strong>📅 Date:</strong> March 5, 2025 | <strong>⏰ Time:</strong> 10:00 AM - 12:00 PM</p>
+                        <p><strong>📍 Location:</strong> Conference Hall A</p>
+                        <p>Explore the impact of AI on various industries and future technological trends.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Workshops Section -->
+        <div class="card event-card mb-4">
+            <div class="card-header bg-gradient-success text-white">
+                <h4>🛠 Workshops</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group" id="workshops-list">
+                    <li class="list-group-item">
+                        <h5>Web Development Bootcamp</h5>
+                        <p><strong>📅 Date:</strong> March 7, 2025 | <strong>⏰ Time:</strong> 9:00 AM - 5:00 PM</p>
+                        <p><strong>📍 Location:</strong> Lab 101</p>
+                        <p>Hands-on coding session covering HTML, CSS, JavaScript, and Django.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Talks Section -->
+        <div class="card event-card mb-4">
+            <div class="card-header bg-gradient-warning text-white">
+                <h4>🎤 Talk Events</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group" id="talk-events-list">
+                    <li class="list-group-item">
+                        <h5>Innovation in Tech</h5>
+                        <p><strong>📅 Date:</strong> March 9, 2025 | <strong>⏰ Time:</strong> 11:00 AM - 12:30 PM</p>
+                        <p><strong>📍 Location:</strong> Lecture Hall B</p>
+                        <p>A discussion with industry experts on the latest innovations in the tech world.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function loadEvents() {
+            // Fetch existing events or set up an empty structure
+            let events = JSON.parse(localStorage.getItem("events")) || { 
+                "Seminars": [], 
+                "Workshops": [], 
+                "Talk Events": [] 
+            };
+
+            function renderEventList(category, elementId) {
+                let listElement = document.getElementById(elementId);
+
+                // Append added events from localStorage
+                events[category].forEach(event => {
+                    let eventItem = document.createElement("li");
+                    eventItem.classList.add("list-group-item");
+
+                    eventItem.innerHTML = `
+                        <h5>${event.name}</h5>
+                        <p><strong>📅 Date:</strong> ${event.date} | <strong>⏰ Time:</strong> ${event.time}</p>
+                        <p><strong>📍 Location:</strong> ${event.location}</p>
+                        <p>${event.description}</p>
+                    `;
+                    
+                    listElement.appendChild(eventItem);
+                });
+            }
+
+            renderEventList("Seminars", "seminars-list");
+            renderEventList("Workshops", "workshops-list");
+            renderEventList("Talk Events", "talk-events-list");
+        }
+
+        document.addEventListener("DOMContentLoaded", loadEvents);
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMEP Event Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar-menu {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar-menu li {
+            margin: 0 20px;
+        }
+
+        .navbar-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: #f0e68c;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 20px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: scale(1.02);
+        }
+
+        .header {
+            font-size: 34px;
+            font-weight: 600;
+            color: #0072ff;
+            margin-bottom: 15px;
+        }
+
+        .subheader {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Event Categories */
+        .event-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .category-box {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 280px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-box h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: #fff;
+            color: #0072ff;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #f0e68c;
+            color: #333;
+            transform: scale(1.05);
+        }
+
+        /* My Events List */
+        .category-box ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .category-box li {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #0072ff;
+            color: white;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #f0e68c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .navbar-menu li {
+                margin: 10px 0;
+            }
+
+            .event-categories {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <ul class="navbar-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#add-event">Add Event</a></li>
+                <li><a href="#my-events">My Events</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="container">
+            <h1 class="header">Welcome to EMEP</h1>
+            <p class="subheader">Event Management and Engagement Platform (EMEP) is designed to streamline event planning, making it easier for organizers to create and manage events while offering an engaging experience for attendees.</p>
+        </div>
+    </section>
+
+<!-- Add Event Section -->
+<section id="add-event" class="section">
+    <div class="container">
+        <h1 class="header">Add Event</h1>
+        <p class="subheader">Choose the category of event you'd like to organize:</p>
+
+        <div class="event-categories">
+            <div class="category-box">
+                <h2>Seminars</h2>
+                <button class="btn" onclick="addEvent('Seminars')">Add Seminar</button>
+            </div>
+            <div class="category-box">
+                <h2>Workshops</h2>
+                <button class="btn" onclick="addEvent('Workshops')">Add Workshop</button>
+            </div>
+            <div class="category-box">
+                <h2>Talk Events</h2>
+                <button class="btn" onclick="addEvent('Talk Events')">Add Talk Event</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function addEvent(category) {
+        window.location.href = `events.html?category=${encodeURIComponent(category)}`;
+    }
+</script>
+
+
+
+<!-- My Events Section -->
+<section id="my-events" class="section">
+    <div class="container">
+        <h1 class="header">My Events</h1>
+        <p class="subheader">Here are the events you've organized so far:</p>
+        <div class="event-categories">
+            <div class="category-box">
+                <h2>Seminars</h2>
+                <ul id="seminars-list"></ul>
+            </div>
+            <div class="category-box">
+                <h2>Workshops</h2>
+                <ul id="workshops-list"></ul>
+            </div>
+            <div class="category-box">
+                <h2>Talk Events</h2>
+                <ul id="talk-events-list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function loadEvents() {
+        let events = JSON.parse(localStorage.getItem("events")) || { "Seminars": [], "Workshops": [], "Talk Events": [] };
+    
+        function renderEventList(category, elementId) {
+            let listElement = document.getElementById(elementId);
+            listElement.innerHTML = ""; // Clear previous content
+            
+            events[category].forEach((event, index) => {
+                let eventItem = document.createElement("li");
+                eventItem.style.padding = "10px";
+                eventItem.style.marginTop = "5px";
+                eventItem.style.background = "rgba(255,255,255,0.2)";
+                eventItem.style.borderRadius = "5px";
+                eventItem.style.color = "white";
+    
+                eventItem.innerHTML = `
+                    <strong>${event.name}</strong><br>
+                    📅 ${event.date} 🕒 ${event.time}<br>
+                    📍 ${event.location}<br>
+                    📝 ${event.description} <br>
+                    <button onclick="deleteEvent('${category}', ${index})" 
+                        style="background:#ff4d4d; color:white; padding:5px; border:none; border-radius:5px; margin-top:5px; cursor:pointer;">
+                        Delete
+                    </button>
+                `;
+                listElement.appendChild(eventItem);
+            });
+        }
+    
+        renderEventList("Seminars", "seminars-list");
+        renderEventList("Workshops", "workshops-list");
+        renderEventList("Talk Events", "talk-events-list");
+    }
+    
+    function deleteEvent(category, index) {
+        let events = JSON.parse(localStorage.getItem("events")) || { "Seminars": [], "Workshops": [], "Talk Events": [] };
+    
+        // Confirm deletion
+        if (confirm("Are you sure you want to delete this event?")) {
+            events[category].splice(index, 1); // Remove event from array
+            localStorage.setItem("events", JSON.stringify(events)); // Save updated list
+            loadEvents(); // Refresh the displayed events
+        }
+    }
+    
+    document.addEventListener("DOMContentLoaded", loadEvents);
+</script>
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 EMEP. All rights reserved. | <a href="#">Contact Us</a></p>
+    </footer>
+
+</body>
+</html>
